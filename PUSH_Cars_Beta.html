@@ -183,7 +183,7 @@ function applyExtraLanguage(){
  worldDubai:'ДУБАЙ · ОАЭ',worldDubaiDesc:'Пустынный мегаполис и широкие дороги',
  worldTokyo:'ТОКИО · ЯПОНИЯ',worldTokyoDesc:'Плотная застройка и неоновые улицы',
  worldNote:'Это стилизованные игровые 3D-города. Для загрузки реальной карты в панели автомобиля нужен интернет.',
- worldContinue:'ПРОДОЛЖИТЬ',world:'МИР / КАРТА',
+ worldContinue:'ПРОДОЛЖИТЬ',world:'МИР / КАРТА',openConnection:'↔ ОТКРЫТЬ OPEN HEADUNIT',
  gameStatLabel:'СВОБОДНАЯ ПОЕЗДКА · '+worldData().name,
  dashEyebrow:'ЦИФРОВАЯ ПАНЕЛЬ PUSH',dashTitle:'ПАНЕЛЬ АВТОМОБИЛЯ',
  dashSpeedLabel:'СКОРОСТЬ',dashDistanceLabel:'ПРОЙДЕННОЕ РАССТОЯНИЕ',
@@ -203,6 +203,12 @@ function applyExtraLanguage(){
  const over=document.querySelector('.gameover-title');if(over)over.textContent='ПОЕЗДКА ЗАВЕРШЕНА';
  const retry=document.getElementById('retryDrive');if(retry)retry.textContent='↻ ПОВТОРИТЬ';
  const overExit=document.getElementById('gameOverExit');if(overExit)overExit.textContent='ВЫЙТИ';
+} else {
+ const enText={worldTitle:'SELECT WORLD',worldIntro:'Choose a city for your free drive.',worldTallinn:'TALLINN · ESTONIA',worldTallinnDesc:'Old town, parks and northern streets',worldDubai:'DUBAI · UAE',worldDubaiDesc:'Desert skyline and wide roads',worldTokyo:'TOKYO · JAPAN',worldTokyoDesc:'Dense neon city streets',worldNote:'Stylized playable 3D city environments. The dashboard map requires internet.',worldContinue:'CONTINUE',world:'WORLD / MAP',openConnection:'↔ OPEN HEADUNIT',gameStatLabel:'FREE DRIVE · '+worldData().name,dashEyebrow:'PUSH DIGITAL COCKPIT',dashTitle:'CAR DISPLAY',dashSpeedLabel:'VEHICLE SPEED',dashDistanceLabel:'TRIP DISTANCE',dashMapLabel:'VIRTUAL CITY MAP',dashMapNote:'Illustrative game map — not GPS navigation.',dashConnection:'GAME LINK: ACTIVE · OPEN HEADUNIT: NOT CONNECTED',closeDashboard:'✕ BACK',openDashboard:'▦ CAR DISPLAY',exitDrive:'✕ EXIT',gameRadio:'♫ MUSIC',pauseDrive:paused?'▶ RESUME':'Ⅱ PAUSE',controlHint:document.getElementById('controlSelect').value==='wheel'?'CONTROL: STEERING WHEEL':document.getElementById('controlSelect').value==='tilt'?'CONTROL: TILT PHONE':'CONTROL: BUTTONS'};
+ Object.entries(enText).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.textContent=value});
+ const tag=document.querySelector('.mini-map-tag');if(tag)tag.textContent=worldData().name+' · GAME MAP';
+ const conn=document.querySelector('#connectionOverlay .connection-card');if(conn){conn.querySelector('h2').textContent='OPEN HEADUNIT CONNECTION';const rows=conn.querySelectorAll('.connection-row');if(rows[0])rows[0].innerHTML='<b>Game telemetry</b><span style="color:#72e6a1">ACTIVE — virtual speed and position are available inside PUSH Car’s Beta</span>';if(rows[1])rows[1].innerHTML='<b>Open Headunit</b><span class="connection-state">NOT CONNECTED</span><br>Open Headunit is running on this same phone. A webpage cannot register itself as an Android Auto vehicle or send vehicle sensor data to it.';if(rows[2])rows[2].innerHTML='<b>Connection method</b>Direct HTML-to-Open-Headunit vehicle telemetry is not supported. A native Android companion app and compatible documented interface would be needed; compatibility is not confirmed.';const back=document.getElementById('closeConnection');if(back)back.textContent='BACK TO GAME'}
+ const over=document.querySelector('.gameover-title');if(over)over.textContent='GAME OVER';const retry=document.getElementById('retryDrive');if(retry)retry.textContent='↻ TRY AGAIN';const overExit=document.getElementById('gameOverExit');if(overExit)overExit.textContent='EXIT';
 }
 const songLabel=document.getElementById('songLabel');if(songLabel&&songNames.length)songLabel.textContent=(songIndex+1)+' / '+songNames.length+' · '+songNames[songIndex];
 }document.getElementById('motionToggle').onclick=()=>{motionOn=!motionOn;localStorage.setItem('pushcars-motion',motionOn?'on':'off');applyMotion()};let selectedCar=localStorage.getItem('pushcars-car')||'red';
@@ -280,7 +286,7 @@ function initWorldMap(){
    worldMap=new maplibregl.Map({container:'worldMap',style:'https://tiles.openfreemap.org/styles/bright',center:[virtualLng,virtualLat],zoom:15,pitch:62,bearing:0,antialias:true});
    miniMap=new maplibregl.Map({container:'miniMap',style:'https://tiles.openfreemap.org/styles/bright',center:[virtualLng,virtualLat],zoom:15,pitch:0,bearing:0,interactive:false,attributionControl:false});
    const miniEl=document.createElement('div');miniEl.style.cssText='width:15px;height:15px;border-radius:50%;background:#20bfff;border:3px solid white;box-shadow:0 0 0 6px #20bfff55';miniMarker=new maplibregl.Marker({element:miniEl}).setLngLat([virtualLng,virtualLat]).addTo(miniMap);
-   miniMap.on('load',()=>{document.getElementById('miniMapStatus').textContent='VIRTUAL POSITION · TALLINN';miniMap.resize()});
+   miniMap.on('load',()=>{document.getElementById('miniMapStatus').textContent=lang==='ru'?'ВИРТУАЛЬНАЯ ПОЗИЦИЯ · '+worldData().name:'VIRTUAL POSITION · '+worldData().name;miniMap.resize()});
    miniMap.on('error',()=>{document.getElementById('miniMapStatus').textContent='MAP CONNECTION ERROR'});
    worldMap.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');
    const markerEl=document.createElement('div');markerEl.style.cssText='width:17px;height:17px;border-radius:50%;background:#20bfff;border:3px solid white;box-shadow:0 0 0 7px #20bfff44';
