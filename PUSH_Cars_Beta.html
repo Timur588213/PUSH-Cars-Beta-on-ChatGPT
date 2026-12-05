@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080b10">
+<title>PUSH Car's Beta</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080b10;color:#fff;font-family:Arial,Helvetica,sans-serif}button{font:inherit;cursor:pointer}
+.screen{position:relative;width:100vw;height:100dvh;min-height:260px;overflow:hidden;background:#0a1018}
+.scene{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#101a27 0%,#394653 43%,#19232c 44%,#080b10 100%)}
+.glow{position:absolute;width:55vw;height:55vw;right:5%;top:-35%;border-radius:50%;background:radial-gradient(circle,#a9c1d333,transparent 68%)}
+.city{position:absolute;bottom:40%;left:0;width:100%;height:34%;display:flex;align-items:end;gap:1%;opacity:.9}
+.building{flex:1;height:var(--h);position:relative;background:linear-gradient(90deg,#121a23,#46515b 50%,#111821);box-shadow:inset 0 0 18px #0009}
+.building:after{content:"";position:absolute;inset:10% 12%;background:repeating-linear-gradient(90deg,transparent 0 14px,#dce7f020 15px 19px),repeating-linear-gradient(0deg,transparent 0 18px,#dce7f020 19px 23px)}
+.road{position:absolute;bottom:-8%;left:-10%;width:120%;height:54%;background:linear-gradient(#333d47,#10151b 75%);clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)}
+.line{position:absolute;bottom:-5%;left:49.5%;width:1%;height:54%;background:repeating-linear-gradient(180deg,#e9e5d7 0 25px,transparent 25px 52px);opacity:.7}
+.car{position:absolute;z-index:2;left:50%;bottom:15%;width:min(62vw,720px);height:39%;transform:translateX(-50%);filter:drop-shadow(0 22px 18px #000b);animation:float 4s ease-in-out infinite}
+.car svg{width:100%;height:100%;overflow:visible}
+@keyframes float{50%{transform:translate(-50%,-8px)}}
+@keyframes drift{0%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-8px) rotate(-.5deg)}100%{transform:translateX(-50%) translateY(0)}}
+.scene.alt{background:linear-gradient(180deg,#17202d 0%,#7b5541 42%,#252a30 43%,#090c11 100%)}
+.scene.alt .glow{background:radial-gradient(circle,#f2a66b55,transparent 68%)}
+.scene.alt .building{background:linear-gradient(90deg,#25232a,#6a5145 50%,#242027)}
+.scene.alt .car svg{filter:hue-rotate(175deg)}
+.scene.third{background:linear-gradient(180deg,#07141c 0%,#244657 43%,#111e27 44%,#080b10 100%)}
+.scene.third .glow{background:radial-gradient(circle,#71c9e755,transparent 68%)}
+.scene.third .car svg{filter:hue-rotate(35deg)}
+.top{position:absolute;z-index:5;top:5%;left:5%;right:5%;display:flex;align-items:flex-start;justify-content:space-between}
+.logo{font-size:clamp(20px,3vw,34px);font-weight:900;letter-spacing:.24em}.logo small{display:block;color:#aab3bd;font-size:clamp(7px,1vw,10px);letter-spacing:.34em;margin-top:5px}
+.edition{font-size:9px;letter-spacing:.2em;color:#c0c8d0;border:1px solid #ffffff35;padding:8px 11px;border-radius:20px;background:#070a0d66}
+.content{position:absolute;z-index:5;left:5%;top:30%;width:35%;max-width:380px}
+.kicker{font-size:clamp(8px,1.1vw,11px);letter-spacing:.25em;color:#f0525c;font-weight:bold}
+h1{font-size:clamp(28px,5.3vw,64px);line-height:.95;margin:12px 0 10px;letter-spacing:-.04em}
+.desc{font-size:clamp(9px,1.3vw,13px);line-height:1.5;color:#b5bec8;max-width:280px}
+.actions{display:flex;flex-direction:column;gap:9px;margin-top:22px;max-width:220px}
+button{color:white;border:1px solid #ffffff35;background:#10161dcc;border-radius:7px;padding:12px 16px;text-align:left;font-size:clamp(9px,1.2vw,12px);font-weight:800;letter-spacing:.16em}
+button.primary{background:#d93640;border-color:#f15c64;box-shadow:0 7px 25px #d9364033}
+button:active{transform:scale(.98)}
+.bottom{position:absolute;z-index:5;bottom:4%;left:5%;right:5%;display:flex;justify-content:space-between;align-items:end;color:#9aa5b0;font-size:8px;letter-spacing:.17em}
+.dots{display:flex;gap:7px}.dot{width:19px;height:3px;background:#59636d;border-radius:4px}.dot.active{background:#e3444d;width:31px}
+.lang{display:flex;gap:6px}.lang button{padding:7px 9px;font-size:8px;letter-spacing:.08em;background:#111820aa}.lang button.selected{border-color:#e3444d}
+.toast{position:absolute;z-index:10;left:50%;bottom:14%;transform:translateX(-50%);background:#121920ed;border:1px solid #ffffff30;padding:10px 14px;border-radius:8px;font-size:11px;display:none;text-align:center;max-width:85%}
+@media(orientation:portrait){.content{top:18%;width:80%}.car{width:100vw;height:30%;bottom:15%}.city{height:25%;bottom:39%}.road{height:43%}.bottom{bottom:3%}.actions{max-width:190px;gap:6px}button{padding:10px 12px}}
+</style>
+</head>
+<body>
+<div class="screen">
+ <div class="scene" id="scene">
+  <div class="glow"></div>
+  <div class="city"><div class="building" style="--h:64%"></div><div class="building" style="--h:82%"></div><div class="building" style="--h:56%"></div><div class="building" style="--h:92%"></div><div class="building" style="--h:70%"></div><div class="building" style="--h:85%"></div><div class="building" style="--h:57%"></div><div class="building" style="--h:77%"></div><div class="building" style="--h:62%"></div></div>
+  <div class="road"></div><div class="line"></div>
+  <div class="car"><svg viewBox="0 0 900 360" role="img" aria-label="Red sports car illustration">
+   <defs><linearGradient id="body" x2="0" y2="1"><stop stop-color="#ff6268"/><stop offset=".42" stop-color="#d92e39"/><stop offset="1" stop-color="#74151d"/></linearGradient><linearGradient id="glass" x2="0" y2="1"><stop stop-color="#b8d5e2"/><stop offset="1" stop-color="#263b4c"/></linearGradient></defs>
+   <ellipse cx="450" cy="298" rx="360" ry="34" fill="#000" opacity=".65"/>
+   <path d="M92 235Q120 183 220 166L328 98Q382 65 500 73L625 112Q718 133 792 188L835 228L820 268Q790 292 730 294L164 294Q105 284 82 260Z" fill="url(#body)" stroke="#ff8d91" stroke-width="5"/>
+   <path d="M260 164L354 103Q390 84 489 89L600 122L655 169Z" fill="url(#glass)" stroke="#5d151d" stroke-width="9"/><path d="M451 91L446 166" stroke="#74151d" stroke-width="8"/>
+   <path d="M112 231Q270 207 450 211Q670 209 817 236" fill="none" stroke="#ff9a9d" stroke-width="5" opacity=".65"/>
+   <path d="M116 230L205 216L192 240L105 250Z" fill="#f3f5ef"/><path d="M755 216L814 232L830 249L760 241Z" fill="#f3f5ef"/>
+   <path d="M235 267Q450 245 672 267" fill="none" stroke="#420d13" stroke-width="10"/>
+   <rect x="177" y="252" width="100" height="62" rx="25" fill="#090d12"/><rect x="625" y="252" width="100" height="62" rx="25" fill="#090d12"/>
+   <circle cx="227" cy="282" r="25" fill="#6d7780" stroke="#c3cbd1" stroke-width="6"/><circle cx="675" cy="282" r="25" fill="#6d7780" stroke="#c3cbd1" stroke-width="6"/>
+   <path d="M325 298L575 298" stroke="#f4b7b9" stroke-width="4" opacity=".55"/>
+  </svg></div>
+ </div>
+ <div class="top"><div class="logo">PUSH<small>CAR'S BETA</small></div><div class="edition">BETA BUILD 0.1</div></div>
+ <div class="content"><div class="kicker" id="kicker">OPEN WORLD · FREE DRIVE</div><h1 id="heading">YOUR CITY.<br>YOUR DRIVE.</h1><div class="desc" id="description">Explore the city, discover new roads and drive at your own pace.</div>
+  <div class="actions"><button class="primary" id="play">▶ &nbsp; PLAY</button><button id="garage">GARAGE</button><button id="settings">SETTINGS</button></div>
+ </div>
+ <div class="bottom"><div>3D DRIVING EXPERIENCE</div><div class="dots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div><div class="lang"><button id="en" class="selected">EN</button><button id="ru">RU</button></div></div>
+ <div class="toast" id="toast"></div>
+</div>
+<script>
+const texts={en:{k:'OPEN WORLD · FREE DRIVE',h:'YOUR CITY.<br>YOUR DRIVE.',d:'Explore the city, discover new roads and drive at your own pace.',play:'▶ &nbsp; PLAY',garage:'GARAGE',settings:'SETTINGS',msg:{play:'The driving world is planned for the next build.',garage:'The garage is planned for the next build.',settings:'Language: English'}},ru:{k:'ОТКРЫТЫЙ МИР · СВОБОДНАЯ ЕЗДА',h:'ТВОЙ ГОРОД.<br>ТВОЯ ДОРОГА.',d:'Исследуй город, открывай новые дороги и катайся в своём темпе.',play:'▶ &nbsp; ИГРАТЬ',garage:'ГАРАЖ',settings:'НАСТРОЙКИ',msg:{play:'Игровой мир запланирован для следующей версии.',garage:'Гараж запланирован для следующей версии.',settings:'Язык: русский'}}};
+let lang='en',toastTimer;function setLang(v){lang=v;const t=texts[v];document.documentElement.lang=v;document.getElementById('kicker').textContent=t.k;document.getElementById('heading').innerHTML=t.h;document.getElementById('description').textContent=t.d;document.getElementById('play').innerHTML=t.play;document.getElementById('garage').textContent=t.garage;document.getElementById('settings').textContent=t.settings;document.getElementById('en').classList.toggle('selected',v==='en');document.getElementById('ru').classList.toggle('selected',v==='ru')}
+function showToast(k){const el=document.getElementById('toast');el.textContent=texts[lang].msg[k];el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',2600)}
+document.getElementById('en').onclick=()=>setLang('en');document.getElementById('ru').onclick=()=>setLang('ru');document.getElementById('play').onclick=()=>showToast('play');document.getElementById('garage').onclick=()=>showToast('garage');document.getElementById('settings').onclick=()=>showToast('settings');
+const scenes=['','alt','third'];let sceneIndex=0;setInterval(()=>{sceneIndex=(sceneIndex+1)%scenes.length;document.getElementById('scene').className='scene '+scenes[sceneIndex];document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===sceneIndex))},7000);
+</script>
+</body></html>
