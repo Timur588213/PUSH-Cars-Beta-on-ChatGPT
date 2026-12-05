@@ -110,9 +110,9 @@ select{color:#fff;background:#111a24;border:1px solid #ffffff40;border-radius:7p
    <path d="M325 298L575 298" stroke="#f4b7b9" stroke-width="4" opacity=".55"/>
   </svg></div>
  </div>
- <div class="top"><div class="logo">PUSH<small>CAR'S BETA</small></div><div class="edition">BETA BUILD 0.6</div></div>
+ <div class="top"><div class="logo">PUSH<small>CAR'S BETA</small></div><div class="edition">BETA BUILD 0.7</div></div>
  <div class="content"><div class="kicker" id="kicker">OPEN WORLD · FREE DRIVE</div><h1 id="heading">YOUR CITY.<br>YOUR DRIVE.</h1><div class="desc" id="description">Explore the city, discover new roads and drive at your own pace.</div>
-  <div class="actions"><button class="primary" id="play">▶ &nbsp; PLAY</button><button id="garage">GARAGE</button><button id="settings">SETTINGS</button><button id="training">TRAINING</button><button id="radio">GEOMETRY DASH RADIO</button></div>
+  <div class="actions"><button class="primary" id="play">▶ &nbsp; PLAY</button><button id="garage">GARAGE</button><button id="settings">SETTINGS</button><button id="training">TRAINING</button></div>
  </div>
  <div class="bottom"><div>3D DRIVING EXPERIENCE</div><div class="dots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div></div>
 
@@ -148,8 +148,8 @@ document.getElementById('radioBack').onclick=()=>{document.getElementById('radio
 
 document.getElementById('training').onclick=()=>openPanel('trainingPanel');
 document.getElementById('trainingBack').onclick=()=>closePanel('trainingPanel');
-document.getElementById('radio').onclick=()=>openPanel('radioPanel');
-document.getElementById('radioBack').onclick=()=>{document.getElementById('radioFrame').src='';closePanel('radioPanel');setTimeout(()=>document.getElementById('radioFrame').src='https://www.youtube-nocookie.com/embed/kxUeYXyHsM4?rel=0',250)};
+
+
 document.getElementById('trainingStart').onclick=()=>{closePanel('trainingPanel');openPanel('musicPanel')};
 let driving=false,paused=false,carX=0,speed=0,distance=0,lastFrame=0,roadOffset=0,steer=0,accel=false,brake=false,raf=0;
 const canvas=document.getElementById('driveCanvas'),ctx=canvas.getContext('2d');
