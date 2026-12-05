@@ -281,7 +281,8 @@ addEventListener('resize',resizeDrive);addEventListener('resize',resizeThreeWorl
 const dashboardOverlay=document.getElementById('dashboardOverlay');
 let worldMap=null,worldMarker=null,miniMap=null,miniMarker=null,headunitMap=null,headunitMarker=null,worldMapLoading=false,worldMapFailed=false,virtualLng=24.7536,virtualLat=59.4370,virtualHeading=0,mapFollowAt=0;
 function initWorldMap(){
- if(worldMap||worldMapLoading||worldMapFailed)return;
+ if(worldMap||worldMapLoading)return;
+ worldMapFailed=false;
  worldMapLoading=true;
  const css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css';document.head.appendChild(css);
  const script=document.createElement('script');script.src='https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js';
@@ -304,10 +305,10 @@ function initWorldMap(){
     }catch(e){console.warn('3D building layer unavailable',e);}
     document.getElementById('worldMapStatus').textContent=extraUI.mapLoaded[lang]||extraUI.mapLoaded.en;worldMap.resize();
    });
-   worldMap.on('error',e=>console.warn('Map tile error',e));worldMapLoading=false;
+   worldMap.on('error',e=>{console.warn('Map tile error',e);if(!worldMap.loaded())document.getElementById('worldMapStatus').textContent=(extraUI.mapError[lang]||extraUI.mapError.en)+' · CHECK INTERNET AND REOPEN MAP';});worldMapLoading=false;
   }catch(e){worldMapLoading=false;worldMapFailed=true;document.getElementById('worldMapStatus').textContent=extraUI.mapError[lang]||extraUI.mapError.en;}
  };
- script.onerror=()=>{worldMapLoading=false;worldMapFailed=true;document.getElementById('worldMapStatus').textContent=extraUI.mapError[lang]||extraUI.mapError.en;};
+ script.onerror=()=>{worldMapLoading=false;worldMapFailed=true;document.getElementById('worldMapStatus').textContent=(extraUI.mapError[lang]||extraUI.mapError.en)+' · TAP CAR DISPLAY AGAIN TO RETRY';};
  document.head.appendChild(script);
 }
 function updateWorldMap(ts){const hs=document.getElementById('headunitSpeed'),hd=document.getElementById('headunitDistance'),hw=document.getElementById('headunitWorld');if(hs)hs.textContent=Math.round(speed)+' KM/H';if(hd)hd.textContent=distance.toFixed(2)+' KM';if(hw)hw.textContent=worldData().name;if(headunitMap&&headunitMap.loaded()){if(headunitMarker)headunitMarker.setLngLat([virtualLng,virtualLat]);headunitMap.jumpTo({center:[virtualLng,virtualLat],bearing:virtualHeading*180/Math.PI})}if(miniMap&&miniMap.loaded()){if(miniMarker)miniMarker.setLngLat([virtualLng,virtualLat]);miniMap.jumpTo({center:[virtualLng,virtualLat],bearing:virtualHeading*180/Math.PI});}if(!worldMap||!worldMap.loaded())return;if(worldMarker)worldMarker.setLngLat([virtualLng,virtualLat]);if(ts-mapFollowAt>650){mapFollowAt=ts;worldMap.easeTo({center:[virtualLng,virtualLat],duration:600,essential:true});}}
