@@ -110,6 +110,13 @@ select{color:#fff;background:#111a24;border:1px solid #ffffff40;border-radius:7p
 #musicPanel,#radioPanel{z-index:30}
 #songFiles{display:block;width:100%;margin-top:12px;color:#dce5ed;font-size:12px}
 @media(max-width:520px){.music-choices{grid-template-columns:1fr 1fr}.music-choice{min-height:85px;padding:10px}}
+
+/* BUILD 1.9: control-mode layout */
+.game-panel[data-control-mode="wheel"] .mini-map-wrap{left:18px;bottom:calc(18px + clamp(88px,16vw,126px) + 12px);width:clamp(88px,16vw,126px);height:clamp(88px,16vw,126px)}
+.game-panel[data-control-mode="wheel"] .headunit-shortcut{left:18px;bottom:calc(18px + clamp(88px,16vw,126px) + 12px + clamp(88px,16vw,126px) + 8px)}
+.game-panel[data-control-mode="tilt"] .drive-controls{bottom:2px;padding-bottom:env(safe-area-inset-bottom,0px)}
+.game-panel[data-control-mode="tilt"] .pedal-controls{margin-left:auto;}
+@media(max-width:520px){.game-panel[data-control-mode="wheel"] .mini-map-wrap{left:12px;bottom:calc(14px + clamp(88px,16vw,126px) + 10px);width:clamp(88px,16vw,126px);height:clamp(88px,16vw,126px)}.game-panel[data-control-mode="wheel"] .headunit-shortcut{left:12px;bottom:calc(14px + clamp(88px,16vw,126px) + 10px + clamp(88px,16vw,126px) + 7px)}.game-panel[data-control-mode="tilt"] .drive-controls{bottom:0;padding:0 12px env(safe-area-inset-bottom,0px)}}
 </style>
 </head>
 <body>
@@ -131,7 +138,7 @@ select{color:#fff;background:#111a24;border:1px solid #ffffff40;border-radius:7p
    <path d="M325 298L575 298" stroke="#f4b7b9" stroke-width="4" opacity=".55"/>
   </svg></div>
  </div>
- <div class="top"><div class="logo">PUSH<small>CAR'S BETA</small></div><div class="edition">BETA BUILD 1.8</div></div>
+ <div class="top"><div class="logo">PUSH<small>CAR'S BETA</small></div><div class="edition">BETA BUILD 1.9</div></div>
  <div class="content"><div class="kicker" id="kicker">OPEN WORLD · FREE DRIVE</div><h1 id="heading">YOUR CITY.<br>YOUR DRIVE.</h1><div class="desc" id="description">Explore the city, discover new roads and drive at your own pace.</div>
   <div class="actions"><button class="primary" id="play">▶ &nbsp; PLAY</button><button id="garage">GARAGE</button><button id="settings">SETTINGS</button><button id="training">TRAINING</button></div>
  </div>
@@ -267,7 +274,7 @@ function renderThreeWorld(dt){if(!threeReady)return;threePlayer.position.set(car
 function resizeThreeWorld(){if(!threeReady)return;const host=document.getElementById('threeDrive'),w=Math.max(1,host.clientWidth||document.querySelector('.game-panel').clientWidth),h=Math.max(1,host.clientHeight||document.querySelector('.game-panel').clientHeight);threeCamera.aspect=w/h;threeCamera.updateProjectionMatrix();threeRenderer.setSize(w,h)}
 function onTilt(e){if(typeof e.gamma==='number')steer=Math.max(-1,Math.min(1,e.gamma/28))}
 function enableTilt(){if(!('DeviceOrientationEvent'in window)){console.warn('Control status');return}const ask=DeviceOrientationEvent.requestPermission;if(typeof ask==='function'){ask.call(DeviceOrientationEvent).then(v=>{if(v==='granted')window.addEventListener('deviceorientation',onTilt);else console.warn('Control status')}).catch(()=>console.warn('Control status'))}else window.addEventListener('deviceorientation',onTilt)}
-function applyControlMode(){const mode=document.getElementById('controlSelect').value,ui=document.getElementById('driveControls');ui.dataset.mode=mode;localStorage.setItem('pushcars-controls',mode);if(mode==='tilt')enableTilt();else window.removeEventListener('deviceorientation',onTilt)}
+function applyControlMode(){const mode=document.getElementById('controlSelect').value,ui=document.getElementById('driveControls');ui.dataset.mode=mode;gamePanel.dataset.controlMode=mode;localStorage.setItem('pushcars-controls',mode);if(mode==='tilt')enableTilt();else window.removeEventListener('deviceorientation',onTilt)}
 function bindSteeringWheel(){const el=document.getElementById('steeringWheel');let active=false,start=0;el.addEventListener('pointerdown',e=>{active=true;start=e.clientX;el.setPointerCapture(e.pointerId)});el.addEventListener('pointermove',e=>{if(active)steer=Math.max(-1,Math.min(1,(e.clientX-start)/48))});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,()=>{active=false;steer=0}))}
 
 const canvas=document.getElementById('driveCanvas'),ctx=canvas.getContext('2d');
