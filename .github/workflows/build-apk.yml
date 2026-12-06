@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - 'app/**'
+      - 'PUSH_Cars_Beta.html'
       - '*.gradle'
       - 'gradle.properties'
       - '.github/workflows/build-apk.yml'
