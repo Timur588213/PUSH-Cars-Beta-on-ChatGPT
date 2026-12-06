@@ -43,6 +43,18 @@ button:active{transform:scale(.98)}
 .toast{position:absolute;z-index:10;left:50%;bottom:14%;transform:translateX(-50%);background:#121920ed;border:1px solid #ffffff30;padding:10px 14px;border-radius:8px;font-size:11px;display:none;text-align:center;max-width:85%}
 @media(orientation:portrait){.content{top:9%;left:5%;width:90%;max-width:none}.kicker{font-size:8px}h1{font-size:clamp(24px,6.5vw,36px);margin:6px 0}.content>.desc{display:none}.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:none;gap:7px;margin-top:10px}.actions button{min-width:0;padding:10px 7px;font-size:clamp(8px,2.5vw,11px);letter-spacing:.08em;text-align:center;white-space:normal}.car{width:100vw;height:30%;bottom:15%}.city{height:25%;bottom:39%}.road{height:43%}.bottom{bottom:3%}}
 
+
+/* Main menu controls stay on the RIGHT; heading and descriptions stay on the LEFT. */
+.content{left:5%;width:38%;max-width:420px}
+.actions{position:fixed;z-index:6;right:5%;left:auto;top:50%;transform:translateY(-50%);width:min(230px,30vw);max-width:none;margin:0;display:grid;grid-template-columns:1fr;gap:9px}
+.actions button{width:100%;min-height:44px;text-align:center;white-space:normal;line-height:1.15}
+@media(orientation:portrait){
+ .content{left:4%;top:18%;width:43%;max-width:43%}
+ .content>.desc{display:none}
+ .actions{position:fixed;right:4%;left:auto;top:50%;transform:translateY(-50%);width:46%;max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .actions button{min-width:0;min-height:48px;padding:8px 5px;font-size:clamp(8px,2.4vw,11px);letter-spacing:.04em;text-align:center}
+}
+
 .panel{position:absolute;z-index:8;inset:0;background:#080b10f2;display:none;align-items:center;justify-content:center;padding:6%}
 .panel.open{display:flex}.panel-card{width:min(720px,100%);max-height:88%;overflow:auto;background:linear-gradient(145deg,#17212c,#0c1118);border:1px solid #ffffff2b;border-radius:16px;padding:clamp(18px,4vw,32px);box-shadow:0 20px 70px #000b}
 .panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.panel h2{margin:0;font-size:clamp(22px,4vw,34px);letter-spacing:.08em}.close{padding:9px 13px;text-align:center}.cars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.car-choice{border:1px solid #ffffff30;border-radius:12px;padding:10px;background:#ffffff09;text-align:center;cursor:pointer}.car-choice.active{border:2px solid #e3444d;background:#e3444d18}.car-swatch{height:65px;border-radius:9px;margin-bottom:9px;background:linear-gradient(145deg,#ff6268,#8b101d)}.car-choice:nth-child(2) .car-swatch{background:linear-gradient(145deg,#aebbc5,#38434e)}.car-choice:nth-child(3) .car-swatch{background:linear-gradient(145deg,#55c6e7,#075078)}.world-choices{grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0}.world-choice .car-swatch{height:88px}.world-tallinn{background:linear-gradient(180deg,#9db7c7 0 42%,#506a61 43% 55%,#283744 56%)}.world-dubai{background:linear-gradient(180deg,#f3b77b 0 42%,#c88a50 43% 55%,#5a5148 56%)}.world-tokyo{background:linear-gradient(180deg,#343c69 0 42%,#c45b79 43% 55%,#252a40 56%)}.world-choice .panel-note{margin:8px 0 0;font-size:10px}.world-choice b{display:block;font-size:10px}
