@@ -227,7 +227,7 @@ function applyExtraLanguage(){
 const statFinal=document.getElementById('gameStatLabel');const localizedLevel=lang==='ru'?({tallinn:'УЛИЦЫ ТАЛЛИННА',dubai:'ШОССЕ ДУБАЯ',tokyo:'НОЧНОЙ ТОКИО'}[selectedLevel]||selectedLevelName):selectedLevelName;if(statFinal)statFinal.textContent=gameMode==='level'?(lang==='ru'?'PUSH CITY · УРОВЕНЬ · '+localizedLevel+' · '+selectedDifficulty.toUpperCase():'PUSH CITY · '+selectedLevelName+' · '+selectedDifficulty.toUpperCase()):t('gameTitle');
 const songLabel=document.getElementById('songLabel');if(songLabel&&songNames.length)songLabel.textContent=(songIndex+1)+' / '+songNames.length+' · '+songNames[songIndex];
 }document.getElementById('motionToggle').onclick=()=>{motionOn=!motionOn;localStorage.setItem('pushcars-motion',motionOn?'on':'off');applyMotion()};let selectedCar=localStorage.getItem('pushcars-car')||'red';
-const carStyles={red:{filter:'',paint:'#d93640'},silver:{filter:'grayscale(1)',paint:'#9aa9b5'},blue:{filter:'hue-rotate(155deg)',paint:'#087fae'}};
+const carStyles={red:{filter:'',paint:'#d93640'},silver:{filter:'grayscale(1)',paint:'#9aa9b5'},blue:{filter:'hue-rotate(155deg)',paint:'#087fae'},custom:{filter:'',paint:localStorage.getItem('pushcars-custom-paint')||'#d93640'}};
 function applySelectedCar(){document.querySelectorAll('.car-choice').forEach(el=>el.classList.toggle('active',el.dataset.car===selectedCar));document.querySelector('.car svg').style.filter=carStyles[selectedCar].filter;}
 function selectCar(car){if(!carStyles[car])return;selectedCar=car;localStorage.setItem('pushcars-car',car);applySelectedCar();}
 document.querySelectorAll('.car-choice').forEach(el=>el.onclick=()=>selectCar(el.dataset.car));
@@ -352,7 +352,7 @@ document.getElementById('speedReadout').textContent=Math.round(speed)+' KM/H · 
 
 (()=> {
  const $=id=>document.getElementById(id);
- $('openEditor').onclick=()=>{$('editorPanel').classList.add('open');refreshSavedMaps()};
+ $('openEditor').onclick=()=>{$('editorPanel').classList.add('open');drawEditor();refreshSavedMaps()};
  $('editorBack').onclick=()=>$('editorPanel').classList.remove('open');
  $('openMultiplayer').onclick=()=>{$('multiplayerPanel').classList.add('open');$('playerName').value=localStorage.getItem('pushcars-player-name')||'';$('serverAddress').value=localStorage.getItem('pushcars-server')||'';updateNetworkStatus()};
  $('multiplayerBack').onclick=()=>$('multiplayerPanel').classList.remove('open');
