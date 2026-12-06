@@ -135,13 +135,10 @@ select{color:#fff;background:#111a24;border:1px solid #ffffff40;border-radius:7p
 @media(max-width:520px){.game-panel[data-control-mode="wheel"] .mini-map-wrap{left:12px;bottom:calc(14px + clamp(88px,16vw,126px) + 10px);width:clamp(88px,16vw,126px);height:clamp(88px,16vw,126px)}.game-panel[data-control-mode="wheel"] .headunit-shortcut{left:12px;bottom:calc(14px + clamp(88px,16vw,126px) + 10px + clamp(88px,16vw,126px) + 7px)}}
 
 /* BUILD 1.14 creator tools */
-.tool-cell.road,.tool-cell.start,.tool-cell.finish{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:100%;height:auto;max-width:none;clip-path:none;overflow:hidden;background:#172330!important;color:#eef4fa;font-size:clamp(5px,1.35vw,9px);font-weight:800;letter-spacing:-.03em;white-space:nowrap}
-.tool-cell.road::before,.tool-cell.start::before,.tool-cell.finish::before{content:"";position:absolute;left:4%;top:38%;width:92%;height:24%;border-radius:2px;background:#737e89;z-index:0}
-.tool-cell.start::before{background:#23885e}
-.tool-cell.finish::before{background:#b94a54}
-.tool-cell.road,.tool-cell.start,.tool-cell.finish{isolation:isolate}
-.tool-cell.road,.tool-cell.start,.tool-cell.finish{ text-shadow:0 1px 2px #000; }
-.tool-cell.road::before,.tool-cell.start::before,.tool-cell.finish::before{z-index:-1}
+.tool-cell.road,.tool-cell.start,.tool-cell.finish{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:100%;height:auto;max-width:none;clip-path:none;overflow:hidden;color:#fff;font-size:clamp(5px,1.35vw,9px);font-weight:800;letter-spacing:-.03em;white-space:nowrap;text-shadow:0 1px 2px #000}
+.tool-cell.road{background:linear-gradient(transparent 38%,#737e89 38%,#737e89 62%,transparent 62%)!important}
+.tool-cell.start{background:linear-gradient(transparent 38%,#23885e 38%,#23885e 62%,transparent 62%)!important}
+.tool-cell.finish{background:linear-gradient(transparent 38%,#b94a54 38%,#b94a54 62%,transparent 62%)!important}
 .custom-levels-title{margin:14px 0 7px;font-size:13px;letter-spacing:.1em;color:#dce7f1}
 .custom-level-list{display:grid;gap:7px;margin:8px 0 12px}
 .custom-level-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;border:1px solid #405064;border-radius:9px;background:#111b26}
