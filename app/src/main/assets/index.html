@@ -126,10 +126,23 @@ select{color:#fff;background:#111a24;border:1px solid #ffffff40;border-radius:7p
 .tool-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:12px 0}.tool-cell{aspect-ratio:1;border:1px solid #536274;border-radius:7px;background:#172330;color:#dce7f1;font-size:clamp(10px,2.4vw,16px);padding:0}.tool-cell.road{background:#46515e}.tool-cell.start{background:#1d754f}.tool-cell.finish{background:#8c3038}.tool-palette{display:flex;flex-wrap:wrap;gap:7px}.tool-palette button{padding:9px 11px;border:1px solid #526274;border-radius:9px;background:#1a2734;color:white}.tool-palette button.active{border-color:#9fc7ee;background:#30475d}.tool-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tool-actions button{flex:1;min-width:110px}.field{width:100%;padding:11px;border-radius:9px;border:1px solid #526274;background:#101923;color:white;margin:6px 0 12px}.swatch-input{width:54px;height:40px;border:0;background:transparent}.tool-help{font-size:12px;color:#aab8c7;line-height:1.45}
 /* Mobile-safe panels: scroll content, keep primary actions reachable */
 .panel{padding:10px;align-items:center}
-.panel-card{width:100%;max-height:calc(100dvh - 20px);overflow-y:auto;overscroll-behavior:contain;padding:16px}
-.tool-actions{position:sticky;bottom:-16px;z-index:4;padding:10px 0 16px;background:linear-gradient(180deg,#101923ee,#101923 28%);margin:8px -2px -16px}
-.tool-actions button{min-height:44px}
-@media(orientation:portrait){.content{top:9%;width:90%;max-width:none}.actions{max-width:none!important}.panel-card{max-height:calc(100dvh - 16px);padding:13px}.tool-grid{gap:3px;margin:8px 0}.tool-cell{border-radius:4px}.tool-palette button{padding:8px 9px}.tool-actions{bottom:-13px;margin-bottom:-13px}}
+.panel-card{width:min(720px,100%);max-height:calc(100dvh - 24px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:16px}
+.tool-actions{position:sticky;bottom:0;z-index:4;padding:10px 0 12px;background:linear-gradient(180deg,#101923f0,#101923 28%);margin:8px 0 0}
+.tool-actions button{min-height:46px;white-space:normal;line-height:1.2}
+@media(orientation:portrait){
+ .content{top:5%;width:62%;max-width:520px}
+ .actions{max-width:440px!important;width:min(440px,58dvh);gap:7px}
+ .actions button{min-height:42px;padding:8px 7px;font-size:clamp(8px,1.3dvh,11px);letter-spacing:.04em;white-space:normal;line-height:1.15}
+ .panel{padding:8px}
+ .panel-card{width:min(720px,calc(100dvh - 16px));max-width:calc(100dvh - 16px);max-height:calc(100vw - 16px);padding:12px;overflow-y:auto;touch-action:pan-y}
+ .panel-head{position:sticky;top:-12px;z-index:5;padding:8px 0;background:#111a24}
+ .panel-head h2{font-size:clamp(17px,2.4dvh,26px)}
+ .tool-grid{gap:3px;margin:8px 0}
+ .tool-cell{border-radius:4px;min-height:24px}
+ .tool-palette{gap:5px}
+ .tool-palette button{padding:8px 9px;min-height:40px}
+ .tool-actions{position:sticky;bottom:-12px;margin:8px -12px -12px;padding:10px 12px 12px;background:linear-gradient(180deg,#101923f0,#101923 30%)}
+}
 </style>
 </head>
 <body>
@@ -200,6 +213,27 @@ function applyExtraLanguage(){
  ko:[['조향','왼쪽과 오른쪽으로 조향합니다.'],['가속','눌러서 가속하세요.'],['브레이크','눌러서 감속하세요.'],['일시정지 / 나가기','주행을 일시정지하거나 메뉴로 돌아갑니다.']]
  }[lang]||[['STEERING','Turn left and right.'],['ACCELERATOR','Press to speed up.'],['BRAKE','Press to slow down.'],['PAUSE / EXIT','Pause or return to the menu.']];
  items.forEach((el,i)=>{if(tutorial[i])el.innerHTML='<b>'+tutorial[i][0]+'</b>'+tutorial[i][1]});
+
+ const toolLocale={
+ en:['LEVEL EDITOR','MULTIPLAYER','LEVEL EDITOR','Create a route: choose a tile, then tap cells on the grid.','MAP NAME','EMPTY','ROAD','START','FINISH','CLEAR','SAVE LEVEL','Maps are saved on this device.','MULTIPLAYER','Online play is not active yet. These settings prepare for a future game server.','PLAYER NAME','SERVER ADDRESS (WebSocket)','SAVE SETTINGS','CONNECT','Player','wss://your-game-server.example'],
+ ru:['СОЗДАТЬ УРОВЕНЬ','МУЛЬТИПЛЕЕР','РЕДАКТОР УРОВНЕЙ','Создай маршрут: выбери тип плитки и нажимай на клетки.','НАЗВАНИЕ КАРТЫ','ПУСТО','ДОРОГА','СТАРТ','ФИНИШ','ОЧИСТИТЬ','СОХРАНИТЬ УРОВЕНЬ','Карты сохраняются на этом устройстве.','МУЛЬТИПЛЕЕР','Онлайн-игра пока не запущена. Здесь можно сохранить настройки будущего игрового сервера.','ИМЯ ИГРОКА','АДРЕС СЕРВЕРА (WebSocket)','СОХРАНИТЬ НАСТРОЙКИ','ПОДКЛЮЧИТЬСЯ','Игрок','wss://адрес-вашего-сервера'],
+ et:['TASEME REDAKTOR','MITMIKMÄNG','TASEME REDAKTOR','Loo rada: vali ruudutüüp ja puuduta ruudustiku lahtreid.','KAARDI NIMI','TÜHI','TEE','START','FINIŠ','TÜHJENDA','SALVESTA TASE','Kaardid salvestatakse selles seadmes.','MITMIKMÄNG','Võrgumäng pole veel aktiivne. Siin saad ette valmistada tulevase mänguserveri seaded.','MÄNGIJA NIMI','SERVERI AADRESS (WebSocket)','SALVESTA SEADED','ÜHENDA','Mängija','wss://sinu-mänguserver.example'],
+ de:['LEVEL-EDITOR','MEHRSPIELER','LEVEL-EDITOR','Erstelle eine Strecke: Wähle einen Kacheltyp und tippe auf die Felder.','KARTENNAME','LEER','STRASSE','START','ZIEL','LEEREN','LEVEL SPEICHERN','Karten werden auf diesem Gerät gespeichert.','MEHRSPIELER','Der Online-Modus ist noch nicht aktiv. Hier werden Einstellungen für einen zukünftigen Spielserver vorbereitet.','SPIELERNAME','SERVERADRESSE (WebSocket)','EINSTELLUNGEN SPEICHERN','VERBINDEN','Spieler','wss://dein-spielserver.example'],
+ fr:['ÉDITEUR DE NIVEAU','MULTIJOUEUR','ÉDITEUR DE NIVEAU','Crée un parcours : choisis une tuile puis touche les cases.','NOM DE LA CARTE','VIDE','ROUTE','DÉPART','ARRIVÉE','EFFACER','ENREGISTRER LE NIVEAU','Les cartes sont enregistrées sur cet appareil.','MULTIJOUEUR','Le jeu en ligne n’est pas encore actif. Ces réglages préparent un futur serveur.','NOM DU JOUEUR','ADRESSE DU SERVEUR (WebSocket)','ENREGISTRER LES RÉGLAGES','CONNECTER','Joueur','wss://ton-serveur.example'],
+ es:['EDITOR DE NIVELES','MULTIJUGADOR','EDITOR DE NIVELES','Crea una ruta: elige un tipo de casilla y toca la cuadrícula.','NOMBRE DEL MAPA','VACÍO','CARRETERA','INICIO','META','BORRAR','GUARDAR NIVEL','Los mapas se guardan en este dispositivo.','MULTIJUGADOR','El juego en línea aún no está activo. Estos ajustes preparan un futuro servidor.','NOMBRE DEL JUGADOR','DIRECCIÓN DEL SERVIDOR (WebSocket)','GUARDAR AJUSTES','CONECTAR','Jugador','wss://tu-servidor.example'],
+ it:['EDITOR DEI LIVELLI','MULTIGIOCATORE','EDITOR DEI LIVELLI','Crea un percorso: scegli una tessera e tocca le celle.','NOME DELLA MAPPA','VUOTO','STRADA','PARTENZA','ARRIVO','CANCELLA','SALVA LIVELLO','Le mappe sono salvate su questo dispositivo.','MULTIGIOCATORE','Il gioco online non è ancora attivo. Queste impostazioni preparano un futuro server.','NOME GIOCATORE','INDIRIZZO SERVER (WebSocket)','SALVA IMPOSTAZIONI','CONNETTI','Giocatore','wss://tuo-server.example'],
+ pt:['EDITOR DE NÍVEIS','MULTIJOGADOR','EDITOR DE NÍVEIS','Cria uma rota: escolhe um bloco e toca nas células.','NOME DO MAPA','VAZIO','ESTRADA','INÍCIO','FIM','LIMPAR','GUARDAR NÍVEL','Os mapas são guardados neste dispositivo.','MULTIJOGADOR','O jogo online ainda não está ativo. Estas definições preparam um futuro servidor.','NOME DO JOGADOR','ENDEREÇO DO SERVIDOR (WebSocket)','GUARDAR DEFINIÇÕES','LIGAR','Jogador','wss://o-teu-servidor.example'],
+ pl:['EDYTOR POZIOMÓW','WIELOOSOBOWY','EDYTOR POZIOMÓW','Utwórz trasę: wybierz typ pola i dotknij komórek siatki.','NAZWA MAPY','PUSTE','DROGA','START','META','WYCZYŚĆ','ZAPISZ POZIOM','Mapy są zapisywane na tym urządzeniu.','WIELOOSOBOWY','Gra online nie jest jeszcze aktywna. Te ustawienia przygotowują przyszły serwer gry.','NAZWA GRACZA','ADRES SERWERA (WebSocket)','ZAPISZ USTAWIENIA','POŁĄCZ','Gracz','wss://twoj-serwer.example'],
+ tr:['BÖLÜM DÜZENLEYİCİ','ÇOK OYUNCULU','BÖLÜM DÜZENLEYİCİ','Bir rota oluştur: karo türünü seç ve ızgaradaki hücrelere dokun.','HARİTA ADI','BOŞ','YOL','BAŞLANGIÇ','BİTİŞ','TEMİZLE','BÖLÜMÜ KAYDET','Haritalar bu cihaza kaydedilir.','ÇOK OYUNCULU','Çevrimiçi oyun henüz etkin değil. Bu ayarlar gelecekteki oyun sunucusu için hazırlanır.','OYUNCU ADI','SUNUCU ADRESİ (WebSocket)','AYARLARI KAYDET','BAĞLAN','Oyuncu','wss://oyun-sunucun.example'],
+ ja:['レベルエディター','マルチプレイヤー','レベルエディター','タイルを選び、マスをタップしてコースを作成します。','マップ名','空','道路','スタート','ゴール','クリア','レベルを保存','マップはこの端末に保存されます。','マルチプレイヤー','オンラインプレイはまだ利用できません。将来のゲームサーバー用設定です。','プレイヤー名','サーバーアドレス (WebSocket)','設定を保存','接続','プレイヤー','wss://your-game-server.example'],
+ zh:['关卡编辑器','多人游戏','关卡编辑器','创建路线：选择地块类型，然后点击网格单元。','地图名称','空白','道路','起点','终点','清空','保存关卡','地图保存在此设备上。','多人游戏','在线游戏尚未启用。此页面用于准备未来游戏服务器的设置。','玩家名称','服务器地址 (WebSocket)','保存设置','连接','玩家','wss://your-game-server.example'],
+ ko:['레벨 편집기','멀티플레이어','레벨 편집기','타일 종류를 선택한 다음 격자 칸을 눌러 경로를 만드세요.','맵 이름','비어 있음','도로','시작','도착','지우기','레벨 저장','맵은 이 기기에 저장됩니다.','멀티플레이어','온라인 플레이는 아직 활성화되지 않았습니다. 향후 게임 서버 설정을 준비하는 화면입니다.','플레이어 이름','서버 주소 (WebSocket)','설정 저장','연결','플레이어','wss://your-game-server.example']
+ };
+ const tl=toolLocale[lang]||toolLocale.en;
+ const putTool=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value};
+ putTool('openEditor',tl[0]);putTool('openMultiplayer',tl[1]);
+ const ep=document.getElementById('editorPanel');if(ep){const h=ep.querySelector('.panel-head h2'),d=ep.querySelector('.desc'),l=ep.querySelector('label[for="mapName"]');if(h)h.textContent=tl[2];if(d)d.textContent=tl[3];if(l)l.textContent=tl[4];['empty','road','start','finish'].forEach((k,i)=>{const e=ep.querySelector('[data-tile="'+k+'"]');if(e)e.textContent=tl[5+i]});putTool('clearMap',tl[9]);putTool('saveMap',tl[10]);const sm=document.getElementById('savedMaps');if(sm&&!sm.dataset.hasSavedMaps)sm.textContent=tl[11];}
+ const mp=document.getElementById('multiplayerPanel');if(mp){const h=mp.querySelector('.panel-head h2'),d=mp.querySelector('.desc'),p=mp.querySelector('label[for="playerName"]'),v=mp.querySelector('label[for="serverAddress"]');if(h)h.textContent=tl[12];if(d)d.textContent=tl[13];if(p)p.textContent=tl[14];if(v)v.textContent=tl[15];const pn=document.getElementById('playerName'),sa=document.getElementById('serverAddress');if(pn)pn.placeholder=tl[18];if(sa)sa.placeholder=tl[19];putTool('saveNetwork',tl[16]);putTool('connectNetwork',tl[17]);}
  if(lang==='ru'){
  const localize=(id,value)=>{const e=document.getElementById(id);if(e)e.textContent=value};
  localize('editorBack','✕');localize('multiplayerBack','✕');
