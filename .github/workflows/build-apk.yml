@@ -18,6 +18,20 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Verify Android game asset is synchronized
+        run: cmp PUSH_Cars_Beta.html app/src/main/assets/index.html
+      - name: Check embedded JavaScript syntax
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path("PUSH_Cars_Beta.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script\\b[^>]*>([\\s\\S]*?)</script>", html, re.IGNORECASE)
+          if len(scripts) != 1:
+              raise SystemExit(f"Expected one inline game script, found {len(scripts)}")
+          Path("/tmp/push-cars-game.js").write_text(scripts[0], encoding="utf-8")
+          PY
+          node --check /tmp/push-cars-game.js
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
