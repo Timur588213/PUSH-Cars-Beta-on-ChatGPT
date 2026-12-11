@@ -1,0 +1,45 @@
+name: Build PUSH Car's Beta Google Play AAB
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-aab:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Check upload signing secrets
+        env:
+          KEYSTORE_B64: ${{ secrets.PLAY_STORE_UPLOAD_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.PLAY_STORE_UPLOAD_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.PLAY_STORE_UPLOAD_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.PLAY_STORE_UPLOAD_KEY_PASSWORD }}
+        run: |
+          test -n "$KEYSTORE_B64" || (echo "Missing PLAY_STORE_UPLOAD_KEYSTORE_BASE64" && exit 1)
+          test -n "$STORE_PASSWORD" || (echo "Missing PLAY_STORE_UPLOAD_STORE_PASSWORD" && exit 1)
+          test -n "$KEY_ALIAS" || (echo "Missing PLAY_STORE_UPLOAD_KEY_ALIAS" && exit 1)
+          test -n "$KEY_PASSWORD" || (echo "Missing PLAY_STORE_UPLOAD_KEY_PASSWORD" && exit 1)
+          echo "$KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/upload-keystore.jks"
+          echo "PLAY_STORE_UPLOAD_STORE_FILE=$RUNNER_TEMP/upload-keystore.jks" >> "$GITHUB_ENV"
+      - name: Build signed release App Bundle
+        env:
+          PLAY_STORE_UPLOAD_STORE_PASSWORD: ${{ secrets.PLAY_STORE_UPLOAD_STORE_PASSWORD }}
+          PLAY_STORE_UPLOAD_KEY_ALIAS: ${{ secrets.PLAY_STORE_UPLOAD_KEY_ALIAS }}
+          PLAY_STORE_UPLOAD_KEY_PASSWORD: ${{ secrets.PLAY_STORE_UPLOAD_KEY_PASSWORD }}
+        run: gradle --no-daemon bundleRelease
+      - name: Upload AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: PUSH-Cars-Beta-Google-Play-AAB
+          path: app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
